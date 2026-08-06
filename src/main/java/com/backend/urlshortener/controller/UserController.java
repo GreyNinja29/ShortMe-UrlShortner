@@ -3,6 +3,8 @@ package com.backend.urlshortener.controller;
 
 import com.backend.urlshortener.dto.UrlCreationRequestDTO;
 import com.backend.urlshortener.service.UrlService;
+
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,6 +28,7 @@ public class UserController {
         return "Initialization Log";
     }
 
+    @Operation(summary = "Shorten a URL", description = "Takes a long URL and returns a shortened version")
     @PostMapping("/shorten")
     public ResponseEntity<?> shortenUrl(@RequestBody UrlCreationRequestDTO requestDTO) {
 
